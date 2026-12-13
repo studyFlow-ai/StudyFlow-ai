@@ -4,7 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StudyFlow AI</title>
-<style>
+    
+/* STUDYFLOW AI — MEME REDESIGN */
+
+.hero {
+  padding: 22px;
+  border-radius: 22px;
+}
+
+.hero h2 {
+  font-size: 25px;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tool {
+  padding: 18px;
+  border-radius: 20px;
+  min-width: 0;
+}
+
+.tool h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.tool p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+@media (max-width: 520px) {
+  .hero h2 {
+    font-size: 24px;
+  }
+
+  .tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tool {
+    padding: 14px;
+  }
+}
+</style>
 :root{--blue:#2563eb;--dark:#172554;--bg:#f4f7ff;--card:#fff;--muted:#64748b}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#172033;line-height:1.5}
