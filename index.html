@@ -176,7 +176,78 @@ footer {
   .tool {
     padding: 14px;
   }
+} 
+/* STUDYFLOW AI — FINAL DESIGN */
+
+/* Красивые ссылки */
+a {
+  color: #a5b4fc;
+  text-decoration: none;
+  transition: 0.25s ease;
 }
+
+a:hover {
+  color: #c4b5fd;
+  text-decoration: underline;
+}
+
+/* Кнопки меню */
+nav a {
+  display: inline-block;
+  padding: 12px 18px;
+  margin: 5px;
+  border-radius: 16px;
+  background: #1e293b;
+  color: #c7d2fe;
+}
+
+/* Карточки */
+.tool {
+  background: #18213a;
+  border: 1px solid #334155;
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+  transition: 0.25s ease;
+}
+
+/* Эффект карточек */
+.tool:hover {
+  transform: translateY(-3px);
+  border-color: #818cf8;
+}
+
+/* Заголовки */
+h1, h2, h3 {
+  color: #f1f5ff;
+}
+
+/* Текст */
+p {
+  color: #dbe4ff;
+  line-height: 1.65;
+}
+
+/* Адаптация телефона */
+@media (max-width: 520px) {
+  .tools {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 18px;
+  }
+
+  .tool {
+    padding: 16px;
+  }
+
+  nav a {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
 </style>
 </head>
 <body>
