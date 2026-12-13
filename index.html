@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyFlow AI</title>
+<style>
+:root{--blue:#2563eb;--dark:#172554;--bg:#f4f7ff;--card:#fff;--muted:#64748b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#172033;line-height:1.5}
+header{background:linear-gradient(120deg,#1d4ed8,#60a5fa);color:white;padding:28px 18px}
+.wrap{max-width:980px;margin:auto;padding:0 16px}
+h1{margin:0 0 6px;font-size:30px}header p{margin:0;opacity:.95}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px auto}
+nav a,.back{display:inline-block;text-decoration:none;background:#e8efff;color:#1e40af;padding:10px 14px;border-radius:12px;font-weight:700}
+nav a:focus,nav a:hover,.back:hover{background:#d6e4ff;outline:2px solid #93c5fd}
+main{padding-bottom:40px}.hero,.panel{background:var(--card);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 5px 20px #1e3a8a0d}
+.hero h2,.panel h2{margin-top:0;color:var(--dark)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
+.tool{background:#f8faff;border:1px solid #dbeafe;border-radius:14px;padding:16px}
+.tool a{color:var(--blue);font-weight:bold;text-decoration:none}
+label{display:block;font-weight:700;margin:14px 0 6px}
+textarea,input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white}
+textarea{min-height:120px;resize:vertical}
+button{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:10px;font-weight:700;font-size:15px;margin:10px 8px 0 0;cursor:pointer}
+button.secondary{background:#e2e8f0;color:#1e293b}
+.note{color:var(--muted);font-size:14px}
+.output{white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:12px;min-height:52px;margin-top:12px}
+section{scroll-margin-top:16px}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
+@media(max-width:520px){h1{font-size:25px}.hero,.panel{padding:17px}nav a{flex:1;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>StudyFlow AI</h1><p>Учись понятнее. Повторяй эффективнее. Двигайся к цели.</p></div></header>
+<main class="wrap">
+<nav aria-label="Главное меню">
+<a href="#home">Главная</a><a href="#notes">Конспекты</a><a href="#cards">Карточки</a><a href="#tests">Тесты</a><a href="#planner">Планировщик</a>
+</nav>
+<section id="home" class="hero">
+<h2>Твоя учебная рабочая зона</h2>
+<p>Выбери инструмент и начни работу. Это учебная версия сайта: пока без аккаунтов, облачного сохранения и встроенного ИИ.</p>
+<div class="tools">
+<div class="tool"><h3>📝 Конспекты</h3><p>Подготовь запрос для подробного объяснения темы.</p><a href="#notes">Перейти к конспектам →</a></div>
+<div class="tool"><h3>🗂️ Карточки</h3><p>Создавай карточки для повторения терминов.</p><a href="#cards">Перейти к карточкам →</a></div>
+<div class="tool"><h3>✅ Тесты</h3><p>Подготовь запрос для генерации проверочного теста.</p><a href="#tests">Перейти к тестам →</a></div>
+<div class="tool"><h3>📅 Планировщик</h3><p>Записывай учебные задачи и даты.</p><a href="#planner">Перейти к планировщику →</a></div>
+</div></section>
+
+<section id="notes" class="panel">
+<a class="back" href="#home">← На главную</a><h2>📝 Конспекты</h2>
+<p>Вставь тему или учебный материал. Сайт подготовит запрос, который можно отправить в ChatGPT.</p>
+<label for="noteTopic">Тема или материал</label><textarea id="noteTopic" placeholder="Например: Фотосинтез. Растения используют энергию света..."></textarea>
+<label for="noteLang">Язык конспекта</label><select id="noteLang"><option>Русский</option><option>English</option></select>
+<label for="noteLength">Подробность конспекта</label><select id="noteLength"><option>Краткий</option><option selected>Обычный</option><option>Подробный</option></select>
+<button type="button" id="makeNoteButton">Подготовить запрос</button><button type="button" class="secondary" id="copyNoteButton">Скопировать запрос</button>
+<div id="noteStatus" class="note" role="status" aria-live="polite">Введи тему и нажми «Подготовить запрос».</div>
+<div id="noteOutput" class="output" aria-live="polite">Здесь появится подготовленный запрос.</div>
+<p class="note">После копирования открой ChatGPT и вставь запрос в чат, чтобы получить конспект.</p>
+</section>
+
+<section id="cards" class="panel">
+<a class="back" href="#home">← На главную</a><h2>🗂️ Карточки</h2>
+<label for="term">Термин или вопрос</label><input id="term" placeholder="Например: Хлорофилл">
+<label for="definition">Определение или ответ</label><textarea id="definition" placeholder="Напиши краткое объяснение..."></textarea>
+<button type="button" onclick="addCard()">Добавить карточку</button>
+<div id="cardList" class="output">Твои карточки появятся здесь. Они сохраняются только пока открыта эта страница.</div>
+</section>
+
+<section id="tests" class="panel">
+<a class="back" href="#home">← На главную</a><h2>✅ Генератор тестов</h2>
+<label for="testMaterial">Учебный материал</label><textarea id="testMaterial" placeholder="Вставь сюда текст или напиши тему..."></textarea>
+<label for="testCount">Количество вопросов</label><select id="testCount"><option>5</option><option>10</option><option>15</option><option>20</option></select>
+<label for="testLevel">Сложность</label><select id="testLevel"><option>Лёгкая</option><option selected>Средняя</option><option>Сложная</option></select>
+<label for="testLang">Язык теста</label><select id="testLang"><option>Русский</option><option>English</option></select>
+<button type="button" onclick="makeTestPrompt()">Подготовить запрос для теста</button><button type="button" class="secondary" onclick="copyText('testOutput')">Скопировать запрос</button>
+<div id="testOutput" class="output" aria-live="polite">Здесь появится запрос для генерации теста.</div>
+</section>
+
+<section id="planner" class="panel">
+<a class="back" href="#home">← На главную</a><h2>📅 Планировщик</h2>
+<label for="task">Учебная задача</label><input id="task" placeholder="Например: повторить строение клетки">
+<label for="taskDate">Дата</label><input id="taskDate" type="date">
+<button type="button" onclick="addTask()">Добавить задачу</button>
+<div id="taskList" class="output">Пока задач нет. Список хранится только в открытой странице.</div>
+</section>
+</main>
+<footer>StudyFlow AI · Учебный прототип · Данные пока не сохраняются в облаке</footer>
+<script>
+function makeNotePrompt(){
+ const topicEl=document.getElementById('noteTopic');
+ const output=document.getElementById('noteOutput');
+ const status=document.getElementById('noteStatus');
+ const topic=topicEl ? topicEl.value.trim() : '';
+ const lang=document.getElementById('noteLang').value;
+ const length=document.getElementById('noteLength').value;
+ if(!topic){
+   status.textContent='Сначала введи тему или учебный материал в поле выше.';
+   output.textContent='Запрос пока не создан.';
+   if(topicEl) topicEl.focus();
+   return;
+ }
+ const prompt='Составь учебный конспект на языке: '+lang+'. Уровень подробности: '+length+'.\\n\\nМатериал:\\n'+topic+
+ '\\n\\nТребования: объясняй понятными словами и логично; сохраняй научную точность и не выдумывай факты; выдели важные термины и кратко объясни каждый; добавь понятные примеры там, где они помогают; в конце сделай блок «Что нужно запомнить» с основными выводами и добавь 3–5 вопросов для самопроверки без ответов. Для обычного конспекта используй умеренную детализацию: достаточно объяснений для понимания темы, но без лишних подробностей.';
+ output.textContent=prompt;
+ status.textContent='Готово! Запрос появился ниже. Нажми «Скопировать запрос» и вставь его в ChatGPT.';
+}
+
+function makeTestPrompt(){
+ const material=document.getElementById('testMaterial').value.trim();
+ const count=document.getElementById('testCount').value;
+ const level=document.getElementById('testLevel').value;
+ const lang=document.getElementById('testLang').value;
+ if(!material){document.getElementById('testOutput').textContent='Сначала добавь учебный материал или тему.';return;}
+ document.getElementById('testOutput').textContent=
+ 'Создай тест на языке '+lang+' по материалу ниже. Количество вопросов: '+count+'. Сложность: '+level+
+ '. Для каждого вопроса дай 4 варианта ответа и только один правильный. Сначала покажи все вопросы без ответов. После моих ответов проверь каждый, подсчитай баллы и процент, объясни ошибки. Не добавляй вопросы, которые нельзя обосновать материалом.\\n\\nМатериал:\\n'+material;
+}
+function copyText(id){
+ const text=document.getElementById(id).textContent;
+ if(!text || text.startsWith('Здесь появится') || text.startsWith('Твои карточки') || text.startsWith('Пока задач')){alert('Сначала подготовь текст.');return;}
+ if(navigator.clipboard && window.isSecureContext){navigator.clipboard.writeText(text).then(()=>alert('Скопировано!')).catch(()=>fallbackCopy(text));}
+ else fallbackCopy(text);
+}
+function fallbackCopy(text){
+ const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
+ try{document.execCommand('copy');alert('Скопировано!');}catch(e){alert('Не удалось скопировать автоматически. Выдели текст и скопируй его вручную.');}
+ area.remove();
+}
+function addCard(){
+ const term=document.getElementById('term').value.trim(), def=document.getElementById('definition').value.trim();
+ if(!term||!def){alert('Заполни термин и определение.');return;}
+ const list=document.getElementById('cardList');
+ if(list.textContent.startsWith('Твои карточки'))list.textContent='';
+ const item=document.createElement('p');item.textContent=term+' — '+def;list.appendChild(item);
+ document.getElementById('term').value='';document.getElementById('definition').value='';
+}
+function addTask(){
+ const task=document.getElementById('task').value.trim(), date=document.getElementById('taskDate').value;
+ if(!task){alert('Напиши учебную задачу.');return;}
+ const list=document.getElementById('taskList');
+ if(list.textContent.startsWith('Пока задач'))list.textContent='';
+ const item=document.createElement('p');item.textContent=(date?date+' — ':'')+task;list.appendChild(item);
+ document.getElementById('task').value='';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+ const makeBtn=document.getElementById('makeNoteButton');
+ const copyBtn=document.getElementById('copyNoteButton');
+ if(makeBtn) makeBtn.addEventListener('click',makeNotePrompt);
+ if(copyBtn) copyBtn.addEventListener('click',function(){copyText('noteOutput');});
+});
+</script>
+</body></html>
